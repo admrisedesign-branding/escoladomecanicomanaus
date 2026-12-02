@@ -639,10 +639,6 @@ function enviarCapta(extra){
   var p={slug:CAPTA_SLUG,token:CAPTA_TOKEN,nome:lead.nome,contato:lead.fone,origem:'site',
     tags:etiquetas(utm),
     consentimento:{canal:'site',contato:true,dados_crianca:lead.quem==='filho',responsavel:lead.quem==='filho',marketing:false,versao:'site-esmec-v1',texto:(document.getElementById('lgpdTxt')||{}).textContent||'',url:location.href.split('?')[0]},
-    respostas:[
-      {texto:"Para quem é o curso?",label:QUEM_LABEL[lead.quem]||"-",pontos:lead._s.quem||0},
-      {texto:"Curso de interesse",label:CURSO_LABEL[lead.curso]||"-",pontos:lead._s.curso||0}
-    ].concat(lead.quando?[{texto:"Quando quer começar?",label:QUANDO_LABEL[lead.quando],pontos:QUANDO_PTS[lead.quando]||0}]:[]).concat(lead.horario?[{texto:"Melhor horário para estudar",label:HOR_LABEL[lead.horario],pontos:0}]:[]),
     extra:Object.assign({fonte:'site',porta:'site',curso:CURSO_LABEL[lead.curso]||undefined,score:Math.round(pontosLead()*10),temperatura:temp,notas:notas,
       crianca:lead.quem==='filho'?(lead.aluno||undefined):undefined,idade:lead.quem==='filho'&&lead.idade?(parseInt(lead.idade,10)||undefined):undefined,
       aluno:lead.aluno||'',idade_aluno:lead.idade||'',bairro:lead.bairro||'',horario:HOR_LABEL[lead.horario]||'',inicio:QUANDO_LABEL[lead.quando]||'',botao:LEAD_ORIGEM,consentimento_lgpd:true,pagina:location.pathname,temperatura_site:temp},extra||{})};
