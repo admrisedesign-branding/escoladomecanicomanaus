@@ -476,19 +476,16 @@ footer a{text-decoration:underline}
       <div class="fs" data-step="2">
         <h3>Só mais 3 perguntas rápidas</h3><p class="q">Assim a gente já te atende com a turma e o horário certos.</p>
         <label class="f"><span>Seu bairro <em style="opacity:.6;font-style:normal">(opcional)</em></span><input id="bairro" placeholder="Ex.: Cidade Nova, Flores, Compensa..."></label>
-        <h3 style="font-size:16px;margin:4px 0 10px">Melhor horário para estudar</h3>
+        <h3 style="font-size:16px;margin:4px 0 10px">Qual turma fica melhor para você?</h3>
         <div class="opts" data-field="horario">
-          <button type="button" class="opt" data-val="manha">Manhã</button>
-          <button type="button" class="opt" data-val="tarde">Tarde</button>
-          <button type="button" class="opt" data-val="noite">Noite</button>
+          <button type="button" class="opt" data-val="noite">Noite<small>Segunda a quinta</small></button>
           <button type="button" class="opt" data-val="sabado">Sábado</button>
         </div>
-        <h3 style="font-size:16px;margin:4px 0 10px">Quando quer começar?</h3>
+        <h3 style="font-size:16px;margin:4px 0 10px">Em que momento você está?</h3>
         <div class="opts" data-field="quando">
-          <button type="button" class="opt" data-val="agora">O quanto antes</button>
-          <button type="button" class="opt" data-val="mes">Neste mês</button>
-          <button type="button" class="opt" data-val="2027">Início de 2027</button>
-          <button type="button" class="opt" data-val="pesquisando">Pesquisando</button>
+          <button type="button" class="opt" data-val="matricular">Quero fazer a matrícula</button>
+          <button type="button" class="opt" data-val="aula">Quero agendar a aula experimental</button>
+          <button type="button" class="opt" data-val="pesquisando">Estou pesquisando opções</button>
         </div>
         <div class="row"><button class="btn btn-ghost" type="button" onclick="showStep(1)">Voltar</button><button class="btn btn-lime" type="button" onclick="nextStep(2)">Continuar →</button></div>
       </div>
@@ -539,9 +536,9 @@ var LEAD_ORIGEM="site";
 
 var CURSO_LABEL={auto:"Mecânica automotiva",moto:"Mecânica de moto","esp-motor":"Especialização em Motor e Transmissão","esp-injecao":"Especialização em Injeção Eletrônica","esp-eletrica":"Especialização em Elétrica, Carga e Partida",esp:"Especialização para mecânicos",indeciso:"Ainda não sabe"};
 var QUEM_LABEL={mim:"Para si mesmo(a)",filho:"Para filho(a)",mecanico:"Mecânico profissional (especialização)"};
-var HOR_LABEL={manha:"Manhã",tarde:"Tarde",noite:"Noite",sabado:"Sábado"};
-var QUANDO_LABEL={agora:"O quanto antes",mes:"Neste mês",2027:"Início de 2027",pesquisando:"Pesquisando"};
-var QUANDO_PTS={agora:4,mes:3,2027:2,pesquisando:0};
+var HOR_LABEL={noite:"Noite (seg a qui)",sabado:"Sábado"};
+var QUANDO_LABEL={matricular:"Quer fazer a matrícula",aula:"Quer agendar a aula experimental",pesquisando:"Pesquisando opções"};
+var QUANDO_PTS={matricular:4,aula:3,pesquisando:0};
 var lead={quem:"",curso:"",horario:"",quando:"",_s:{}};
 var _mem={};
 function setFlag(k,v){try{sessionStorage.setItem(k,v);}catch(e){_mem[k]=v;}}
@@ -583,7 +580,7 @@ function showStep(n,go){
 function showError(m){var e=document.getElementById('formError');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none';},3500);}
 function nextStep(n){
   if(n===1){if(!lead.quem){showError('Escolha para quem é o curso.');return;}if(!lead.curso){showError('Escolha o que quer aprender.');return;}}
-  if(n===2){if(!lead.horario){showError('Escolha o melhor horário para estudar.');return;}if(!lead.quando){showError('Diga quando quer começar.');return;}}
+  if(n===2){if(!lead.horario){showError('Escolha a turma: noite ou sábado.');return;}if(!lead.quando){showError('Diga em que momento você está.');return;}}
   showStep(n+1);
 }
 
@@ -622,7 +619,7 @@ function temperatura(){
 /* etiquetas do lead no Capta (máx. 5): curso, perfil, urgência, anúncio */
 var CURSO_TAG={auto:"carro",moto:"moto","esp-motor":"especializacao","esp-injecao":"especializacao","esp-eletrica":"especializacao",esp:"especializacao",indeciso:"curso-indefinido"};
 var QUEM_TAG={mim:"para-si",filho:"para-filho",mecanico:"mecanico-profissional"};
-var QUANDO_TAG={agora:"comecar-ja",mes:"comecar-este-mes",2027:"comecar-2027",pesquisando:"pesquisando"};
+var QUANDO_TAG={matricular:"quer-matricular",aula:"quer-aula-experimental",pesquisando:"pesquisando"};
 function etiquetas(u){
   var t=[CURSO_TAG[lead.curso],QUEM_TAG[lead.quem],QUANDO_TAG[lead.quando]];
   var meio=String((u&&u.utm_medium)||'').toLowerCase();
@@ -635,7 +632,7 @@ function enviarCapta(extra){
   var utm={};try{if(window.CaptaRastreio){utm=window.CaptaRastreio.paraIngest()||{};}}catch(e){}
   var temp=temperatura();
   var linha=function(r,v){return v?r+': '+v:null;};
-  var notas=['Qualificação Site',linha('Para quem',QUEM_LABEL[lead.quem]),linha('Curso',CURSO_LABEL[lead.curso]),linha('Quando quer começar',QUANDO_LABEL[lead.quando]),linha('Horário',HOR_LABEL[lead.horario]),linha('Bairro',lead.bairro),linha('Aluno(a)',lead.aluno?lead.aluno+(lead.idade?' ('+lead.idade+' anos)':''):''),linha('Botão do site',LEAD_ORIGEM)].filter(Boolean).join(' · ');
+  var notas=['Qualificação Site',linha('Para quem',QUEM_LABEL[lead.quem]),linha('Curso',CURSO_LABEL[lead.curso]),linha('Momento',QUANDO_LABEL[lead.quando]),linha('Turma',HOR_LABEL[lead.horario]),linha('Bairro',lead.bairro),linha('Aluno(a)',lead.aluno?lead.aluno+(lead.idade?' ('+lead.idade+' anos)':''):''),linha('Botão do site',LEAD_ORIGEM)].filter(Boolean).join(' · ');
   var p={slug:CAPTA_SLUG,token:CAPTA_TOKEN,nome:lead.nome,contato:lead.fone,origem:'site',
     tags:etiquetas(utm),
     consentimento:{canal:'site',contato:true,dados_crianca:lead.quem==='filho',responsavel:lead.quem==='filho',marketing:false,versao:'site-esmec-v1',texto:(document.getElementById('lgpdTxt')||{}).textContent||'',url:location.href.split('?')[0]},
@@ -652,11 +649,11 @@ function montarMsg(){
   if(lead.quem==='filho'){
     l.push('Olá! Sou '+p+', responsável'+(lead.aluno?' do(a) '+lead.aluno.split(/\s+/)[0]:'')+(lead.idade?' ('+lead.idade+' anos)':'')+'. Vim pelo site.');
     l.push(lead.curso==='indeciso'?'Queremos conhecer a escola e entender qual curso é melhor.':'Temos interesse no curso de '+c+'.');
-    l.push('Podemos agendar uma aula experimental?');
+    l.push(lead.quando==='matricular'?'Queremos fazer a matrícula.':'Podemos agendar uma aula experimental?');
   }else{
     l.push('Oi! Sou '+p+', vim pelo site.');
     l.push(lead.curso==='indeciso'?'Quero conhecer a escola e escolher um curso.':'Tenho interesse em '+c+'.');
-    l.push('Dá para agendar uma aula experimental?');
+    l.push(lead.quando==='matricular'?'Quero fazer a matrícula.':'Dá para agendar uma aula experimental?');
   }
   return l.join('\n');
 }
