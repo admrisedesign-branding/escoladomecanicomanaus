@@ -39,10 +39,11 @@
 <script>
 /* Rastreamento: cole os IDs e publique. Vazio = não carrega nada. */
 var FB_PIXEL_ID="1050422207772220";      /* Meta Pixel (Gerenciador de Eventos) */
+var FB_PIXEL_MANAUS="28923164750679546"; /* Pixel da conta de anúncios de Manaus (ESMEC 01 - Rise): as campanhas otimizam por ele. Convive com o da matriz. */
 var GA4_RISE="G-8YG6WDJVKX";       /* GA4 da propriedade Escola do Mecânico Manaus na conta RISE Agência (relatórios do Workspace) */
 var GA4_ID="G-57PPTT5SC4";           /* Google Analytics 4, ex.: G-XXXXXXXXXX (opcional) */
 (function(){
-  if(FB_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',FB_PIXEL_ID);fbq('track','PageView');}
+  if(FB_PIXEL_ID){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',FB_PIXEL_ID);if(FB_PIXEL_MANAUS)fbq('init',FB_PIXEL_MANAUS);fbq('track','PageView');}
   if(GA4_ID){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id='+GA4_ID;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA4_ID);if(GA4_RISE)gtag('config',GA4_RISE);}
 })();
 /* evento de conversão: Lead (formulário enviado) e Contact (clicou no WhatsApp) */
