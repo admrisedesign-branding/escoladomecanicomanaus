@@ -486,6 +486,7 @@ footer a{text-decoration:underline}
         <div class="opts" data-field="quando">
           <button type="button" class="opt" data-val="matricular">Quero fazer a matrícula</button>
           <button type="button" class="opt" data-val="aula">Quero agendar a aula experimental</button>
+          <button type="button" class="opt" data-val="visita">Quero agendar uma visita técnica</button>
           <button type="button" class="opt" data-val="pesquisando">Estou pesquisando opções</button>
         </div>
         <div class="row"><button class="btn btn-ghost" type="button" onclick="showStep(1)">Voltar</button><button class="btn btn-lime" type="button" onclick="nextStep(2)">Continuar →</button></div>
@@ -538,8 +539,8 @@ var LEAD_ORIGEM="site";
 var CURSO_LABEL={auto:"Mecânica automotiva",moto:"Mecânica de moto","esp-motor":"Especialização em Motor e Transmissão","esp-injecao":"Especialização em Injeção Eletrônica","esp-eletrica":"Especialização em Elétrica, Carga e Partida",esp:"Especialização para mecânicos",indeciso:"Ainda não sabe"};
 var QUEM_LABEL={mim:"Para si mesmo(a)",filho:"Para filho(a)",mecanico:"Mecânico profissional (especialização)"};
 var HOR_LABEL={noite:"Noite (seg a qui)",sabado:"Sábado"};
-var QUANDO_LABEL={matricular:"Quer fazer a matrícula",aula:"Quer agendar a aula experimental",pesquisando:"Pesquisando opções"};
-var QUANDO_PTS={matricular:4,aula:3,pesquisando:0};
+var QUANDO_LABEL={matricular:"Quer fazer a matrícula",aula:"Quer agendar a aula experimental",visita:"Quer agendar uma visita técnica",pesquisando:"Pesquisando opções"};
+var QUANDO_PTS={matricular:4,aula:3,visita:3,pesquisando:0};
 var lead={quem:"",curso:"",horario:"",quando:"",_s:{}};
 var _mem={};
 function setFlag(k,v){try{sessionStorage.setItem(k,v);}catch(e){_mem[k]=v;}}
@@ -620,7 +621,7 @@ function temperatura(){
 /* etiquetas do lead no Capta (máx. 5): curso, perfil, urgência, anúncio */
 var CURSO_TAG={auto:"carro",moto:"moto","esp-motor":"especializacao","esp-injecao":"especializacao","esp-eletrica":"especializacao",esp:"especializacao",indeciso:"curso-indefinido"};
 var QUEM_TAG={mim:"para-si",filho:"para-filho",mecanico:"mecanico-profissional"};
-var QUANDO_TAG={matricular:"quer-matricular",aula:"quer-aula-experimental",pesquisando:"pesquisando"};
+var QUANDO_TAG={matricular:"quer-matricular",aula:"quer-aula-experimental",visita:"quer-visita-tecnica",pesquisando:"pesquisando"};
 function etiquetas(u){
   var t=[CURSO_TAG[lead.curso],QUEM_TAG[lead.quem],QUANDO_TAG[lead.quando]];
   var meio=String((u&&u.utm_medium)||'').toLowerCase();
@@ -650,11 +651,11 @@ function montarMsg(){
   if(lead.quem==='filho'){
     l.push('Olá! Sou '+p+', responsável'+(lead.aluno?' do(a) '+lead.aluno.split(/\s+/)[0]:'')+(lead.idade?' ('+lead.idade+' anos)':'')+'. Vim pelo site.');
     l.push(lead.curso==='indeciso'?'Queremos conhecer a escola e entender qual curso é melhor.':'Temos interesse no curso de '+c+'.');
-    l.push(lead.quando==='matricular'?'Queremos fazer a matrícula.':'Podemos agendar uma aula experimental?');
+    l.push(lead.quando==='matricular'?'Queremos fazer a matrícula.':lead.quando==='visita'?'Podemos agendar uma visita técnica?':'Podemos agendar uma aula experimental?');
   }else{
     l.push('Oi! Sou '+p+', vim pelo site.');
     l.push(lead.curso==='indeciso'?'Quero conhecer a escola e escolher um curso.':'Tenho interesse em '+c+'.');
-    l.push(lead.quando==='matricular'?'Quero fazer a matrícula.':'Dá para agendar uma aula experimental?');
+    l.push(lead.quando==='matricular'?'Quero fazer a matrícula.':lead.quando==='visita'?'Dá para agendar uma visita técnica?':'Dá para agendar uma aula experimental?');
   }
   return l.join('\n');
 }
