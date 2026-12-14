@@ -475,12 +475,19 @@ footer a{text-decoration:underline}
       </div>
 
       <div class="fs" data-step="2">
-        <h3>Só mais 3 perguntas rápidas</h3><p class="q">Assim a gente já te atende com a turma e o horário certos.</p>
+        <h3>Só mais 4 perguntas rápidas</h3><p class="q">Assim a gente já te atende com a turma e o horário certos.</p>
         <label class="f"><span>Seu bairro <em style="opacity:.6;font-style:normal">(opcional)</em></span><input id="bairro" placeholder="Ex.: Cidade Nova, Flores, Compensa..."></label>
         <h3 style="font-size:16px;margin:4px 0 10px">Qual turma fica melhor para você?</h3>
         <div class="opts" data-field="horario">
           <button type="button" class="opt" data-val="noite">Noite<small>Segunda a quinta</small></button>
           <button type="button" class="opt" data-val="sabado">Sábado</button>
+          <button type="button" class="opt" data-val="dia">Durante o dia<small>Visita técnica</small></button>
+        </div>
+        <h3 style="font-size:16px;margin:4px 0 10px">Qual é o seu objetivo? <em style="opacity:.6;font-style:normal;font-weight:400">(opcional)</em></h3>
+        <div class="opts" data-field="objetivo">
+          <button type="button" class="opt" data-val="profissao">Ter uma profissão</button>
+          <button type="button" class="opt" data-val="proprio">Cuidar do meu carro ou moto</button>
+          <button type="button" class="opt" data-val="melhorar">Melhorar o que já faço</button>
         </div>
         <h3 style="font-size:16px;margin:4px 0 10px">Em que momento você está?</h3>
         <div class="opts" data-field="quando">
@@ -538,7 +545,8 @@ var LEAD_ORIGEM="site";
 
 var CURSO_LABEL={auto:"Mecânica automotiva",moto:"Mecânica de moto","esp-motor":"Especialização em Motor e Transmissão","esp-injecao":"Especialização em Injeção Eletrônica","esp-eletrica":"Especialização em Elétrica, Carga e Partida",esp:"Especialização para mecânicos",indeciso:"Ainda não sabe"};
 var QUEM_LABEL={mim:"Para si mesmo(a)",filho:"Para filho(a)",mecanico:"Mecânico profissional (especialização)"};
-var HOR_LABEL={noite:"Noite (seg a qui)",sabado:"Sábado"};
+var HOR_LABEL={noite:"Noite (seg a qui)",sabado:"Sábado",dia:"Durante o dia (visita técnica)"};
+var OBJ_LABEL={profissao:"Ter uma profissão",proprio:"Cuidar do próprio carro ou moto",melhorar:"Melhorar o que já faz"};
 var QUANDO_LABEL={matricular:"Quer fazer a matrícula",aula:"Quer agendar a aula experimental",visita:"Quer agendar uma visita técnica",pesquisando:"Pesquisando opções"};
 var QUANDO_PTS={matricular:4,aula:3,visita:3,pesquisando:0};
 var lead={quem:"",curso:"",horario:"",quando:"",_s:{}};
@@ -582,7 +590,7 @@ function showStep(n,go){
 function showError(m){var e=document.getElementById('formError');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none';},3500);}
 function nextStep(n){
   if(n===1){if(!lead.quem){showError('Escolha para quem é o curso.');return;}if(!lead.curso){showError('Escolha o que quer aprender.');return;}}
-  if(n===2){if(!lead.horario){showError('Escolha a turma: noite ou sábado.');return;}if(!lead.quando){showError('Diga em que momento você está.');return;}}
+  if(n===2){if(!lead.horario){showError('Escolha quando consegue vir: noite, sábado ou durante o dia.');return;}if(!lead.quando){showError('Diga em que momento você está.');return;}}
   showStep(n+1);
 }
 
@@ -634,13 +642,13 @@ function enviarCapta(extra){
   var utm={};try{if(window.CaptaRastreio){utm=window.CaptaRastreio.paraIngest()||{};}}catch(e){}
   var temp=temperatura();
   var linha=function(r,v){return v?r+': '+v:null;};
-  var notas=['Qualificação Site',linha('Para quem',QUEM_LABEL[lead.quem]),linha('Curso',CURSO_LABEL[lead.curso]),linha('Momento',QUANDO_LABEL[lead.quando]),linha('Turma',HOR_LABEL[lead.horario]),linha('Bairro',lead.bairro),linha('Aluno(a)',lead.aluno?lead.aluno+(lead.idade?' ('+lead.idade+' anos)':''):''),linha('Botão do site',LEAD_ORIGEM)].filter(Boolean).join(' · ');
+  var notas=['Qualificação Site',linha('Para quem',QUEM_LABEL[lead.quem]),linha('Curso',CURSO_LABEL[lead.curso]),linha('Momento',QUANDO_LABEL[lead.quando]),linha('Turma',HOR_LABEL[lead.horario]),linha('Objetivo',OBJ_LABEL[lead.objetivo]),linha('Bairro',lead.bairro),linha('Aluno(a)',lead.aluno?lead.aluno+(lead.idade?' ('+lead.idade+' anos)':''):''),linha('Botão do site',LEAD_ORIGEM)].filter(Boolean).join(' · ');
   var p={slug:CAPTA_SLUG,token:CAPTA_TOKEN,nome:lead.nome,contato:lead.fone,origem:'site',
     tags:etiquetas(utm),
     consentimento:{canal:'site',contato:true,dados_crianca:lead.quem==='filho',responsavel:lead.quem==='filho',marketing:false,versao:'site-esmec-v1',texto:(document.getElementById('lgpdTxt')||{}).textContent||'',url:location.href.split('?')[0]},
     extra:Object.assign({fonte:'site',porta:'site',curso:CURSO_LABEL[lead.curso]||undefined,score:Math.round(pontosLead()*10),temperatura:temp,notas:notas,
       crianca:lead.quem==='filho'?(lead.aluno||undefined):undefined,idade:lead.quem==='filho'&&lead.idade?(parseInt(lead.idade,10)||undefined):undefined,
-      aluno:lead.aluno||'',idade_aluno:lead.idade||'',bairro:lead.bairro||'',horario:HOR_LABEL[lead.horario]||'',inicio:QUANDO_LABEL[lead.quando]||'',botao:LEAD_ORIGEM,consentimento_lgpd:true,pagina:location.pathname,temperatura_site:temp},extra||{})};
+      aluno:lead.aluno||'',idade_aluno:lead.idade||'',bairro:lead.bairro||'',horario:HOR_LABEL[lead.horario]||'',objetivo:OBJ_LABEL[lead.objetivo]||'',inicio:QUANDO_LABEL[lead.quando]||'',botao:LEAD_ORIGEM,consentimento_lgpd:true,pagina:location.pathname,temperatura_site:temp},extra||{})};
   if(Object.keys(utm).length)p.utm=utm;
   try{fetch(CAPTA_ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});}catch(e){console.warn('CAPTA',e);}
 }
